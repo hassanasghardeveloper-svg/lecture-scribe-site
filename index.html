@@ -680,7 +680,8 @@ html.exam body{animation:flash .4s 2}
   .stage.hvis .r{display:none}
   .ssdots{gap:6px}.ssdots button{font-size:12px;padding:5px 9px}
   .dstage{height:auto;width:100%}.hero .dpop{position:relative;width:100%;height:500px}
-  .dnote{display:none}.dstage{text-align:center}.dlab{position:relative;display:inline-block;right:auto;top:auto;margin-top:22px;font-size:19px;transform:rotate(-2deg)}
+  .dnote{display:none}.dstage{text-align:center}.dlab{position:relative;display:inline-block;left:auto!important;right:auto!important;top:auto!important;margin-top:22px;font-size:19px;transform:rotate(-2deg)!important;max-width:none}
+  .lsbar{width:max-content;max-width:calc(100vw - 32px);text-align:center;white-space:normal;font-size:20px}
   .bview{height:auto;padding:8px;background:#f6f7f9}.vid,.side,.btab em{display:none}
   .bview .shot{position:relative;right:auto;top:auto;width:100%}
   .burl .nv{display:none}
@@ -695,7 +696,7 @@ html.exam body{animation:flash .4s 2}
   .wrap{padding:0 16px}
   .links a:not(.btn){display:none}
   .hero{padding-top:48px}
-  .hero .shot{height:420px}
+  .hero .shot{height:420px}.hero .dpop{height:540px}
   section{padding-top:90px}
   .strip{gap:16px 22px}
   .module{padding:24px 16px 28px}
@@ -1170,8 +1171,8 @@ html.exam body{animation:flash .4s 2}
       await clickOn(dBtn); if (id !== dRun) return;
       dBtn.classList.add('press'); setTimeout(() => dBtn.classList.remove('press'), 160);
       dBtn.classList.add('live'); dBtn.querySelector('span').textContent = 'Stop recording';
-      say('Recording at 2x! 🎧'); curTo(300, 560); await wait(500); dcur.style.opacity = 0;
-      clearInterval(dTick); dTick = setInterval(() => { dRec++; dVt += 2;
+      say(dk === 2 ? 'Recording at 1x… 😴' : 'Recording at 2x! 🎧'); curTo(300, 560); await wait(500); dcur.style.opacity = 0;
+      clearInterval(dTick); dTick = setInterval(() => { dRec++; dVt += dk === 2 ? 1 : 2;
         document.getElementById('dRt').textContent = fmt(dRec).slice(2); document.getElementById('dVt').textContent = fmt(dVt);
         document.getElementById('dPr').style.width = (dVt / 7920 * 100).toFixed(1) + '%'; }, 1000 * dk);
       for (let i = 0; i < 5 && id === dRun; i++){
@@ -1239,7 +1240,7 @@ html.exam body{animation:flash .4s 2}
   // phone: swap zip downloads for "send to laptop"
   if (matchMedia('(max-width:760px),(pointer:coarse)').matches){
     const wa = 'https://wa.me/?text=' + encodeURIComponent('Lecture Scribe (laptop par kholna): ' + location.href);
-    document.querySelectorAll('.links .btn.sm, .end .btn, .instcta .btn').forEach(b => { b.href = wa; b.target = '_blank'; b.rel = 'noopener'; b.textContent = 'Laptop par bhejo'; });
+    document.querySelectorAll('a[href$="LectureScribe.zip"]').forEach(b => { b.href = wa; b.target = '_blank'; b.rel = 'noopener'; b.textContent = 'Laptop par bhejo'; });
   }
   // phone helper: send the link to your laptop
   const cpl = document.getElementById('cpl'), wal = document.getElementById('wal');
